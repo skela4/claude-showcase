@@ -147,8 +147,8 @@ function toTop(){
   if (scrollY > top) scrollTo(0, top);
 }
 $('#q').addEventListener('input', e => { q = e.target.value; render(); toTop(); });
-document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.chip').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+document.querySelectorAll('.chip[data-f]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.chip[data-f]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
   filter = b.dataset.f; render(); toTop();
 }));
 render();
